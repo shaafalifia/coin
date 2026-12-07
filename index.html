@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COIN — Bayar Sehari-hari, Lebih Praktis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- SCREEN 1: WELCOMING PAGE -->
+    <section id="screen-welcome" class="screen active bg-pink">
+      <header class="brand-header">
+        <div class="coin-logo-sm"><span>C</span></div>
+        <span class="brand-text">coin.</span>
+      </header>
+
+      <div class="hero-illustration">
+        <svg viewBox="0 0 260 220" width="240" height="200">
+          <path d="M55 30 V50 M45 40 H65" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M185 18 V34 M177 26 H193" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <path d="M195 140 V164 M183 152 H207" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M58 158 V174 M50 166 H66" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <path d="M48 135 C20 115, 75 75, 130 58" fill="none" stroke="#2B1416" stroke-width="2"/>
+          <ellipse cx="136" cy="105" rx="54" ry="74" transform="rotate(-18 136 105)" fill="#F39200" stroke="#2B1416" stroke-width="2.5"/>
+          <ellipse cx="124" cy="107" rx="54" ry="74" transform="rotate(-18 124 107)" fill="#FBE842" stroke="#2B1416" stroke-width="2.5"/>
+          <ellipse cx="124" cy="107" rx="45" ry="64" transform="rotate(-18 124 107)" fill="none" stroke="#E0A800" stroke-width="1.5"/>
+          <path d="M135 82 C112 75, 96 95, 102 117 C108 138, 132 138, 144 124" fill="none" stroke="#421C1E" stroke-width="11" stroke-linecap="round"/>
+          <path d="M130 58 C185 42, 225 55, 205 82 C185 110, 82 158, 48 135" fill="none" stroke="#2B1416" stroke-width="2"/>
+          <circle cx="48" cy="106" r="4" fill="#FBE842" stroke="#2B1416" stroke-width="2"/>
+          <circle cx="204" cy="67" r="4" fill="#FBE842" stroke="#2B1416" stroke-width="2"/>
+          <circle cx="155" cy="186" r="4.5" fill="#FBE842" stroke="#2B1416" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="welcome-copy">
+        <h1>Bayar sehari-hari,<br>lebih praktis.</h1>
+        <p>Pindai QRIS, isi saldo, dan kirim uang dari satu dompet digital.</p>
+      </div>
+
+      <div class="bottom-actions">
+        <button class="btn btn-yellow" onclick="navigateTo('screen-register')">Buat akun</button>
+        <button class="btn btn-white-outline" onclick="navigateTo('screen-login')">Masuk</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: LOGIN -->
+    <section id="screen-login" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-welcome')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Masuk</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Masuk ke COIN</h2>
+        <p>Gunakan nomor HP dan kata sandi akunmu.</p>
+      </div>
+
+      <form id="form-login" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-phone">Nomor HP</label>
+          <input type="tel" id="login-phone" placeholder="0812xxxxxxxx" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Kata sandi</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+          <a href="#" class="forgot-link" onclick="alert('Fitur reset kata sandi segera hadir!')">Lupa kata sandi?</a>
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" class="btn btn-crimson">Masuk</button>
+          <p class="switch-auth">Belum punya akun? <a href="#" onclick="navigateTo('screen-register')">Daftar</a></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- SCREEN 3: REGISTER -->
+    <section id="screen-register" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-welcome')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Daftar</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Buat akun COIN</h2>
+        <p>Gunakan nomor HP untuk mulai.</p>
+      </div>
+
+      <form id="form-register" class="auth-form" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="reg-name">Nama Lengkap</label>
+          <input type="text" id="reg-name" placeholder="Contoh: Rayisha" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-phone">Nomor HP</label>
+          <input type="tel" id="reg-phone" placeholder="0812xxxxxxxx" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Kata sandi</label>
+          <input type="password" id="reg-password" placeholder="Minimal 6 karakter" required />
+        </div>
+
+        <div class="form-footer">
+          <button type="submit" class="btn btn-crimson">Kirim kode OTP</button>
+          <p class="switch-auth">Sudah punya akun? <a href="#" onclick="navigateTo('screen-login')">Masuk</a></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- SCREEN 4: KODE OTP -->
+    <section id="screen-otp" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-register')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Kode OTP</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Verifikasi nomor HP</h2>
+        <p id="otp-subtitle">Masukkan 6 digit kode untuk nomor +62 812 **** 2121</p>
+      </div>
+
+      <div class="otp-boxes" id="otp-boxes">
+        <div class="otp-box active">1</div>
+        <div class="otp-box current">2</div>
+        <div class="otp-box"></div>
+        <div class="otp-box"></div>
+        <div class="otp-box"></div>
+        <div class="otp-box"></div>
+      </div>
+
+      <p class="resend-text">Kode belum diterima? <a href="#" onclick="resendOtp()">Kirim ulang</a></p>
+
+      <div class="numpad">
+        <button type="button" class="num-key" onclick="pressNum('1')">1</button>
+        <button type="button" class="num-key" onclick="pressNum('2')">2</button>
+        <button type="button" class="num-key" onclick="pressNum('3')">3</button>
+        <button type="button" class="num-key" onclick="pressNum('4')">4</button>
+        <button type="button" class="num-key" onclick="pressNum('5')">5</button>
+        <button type="button" class="num-key" onclick="pressNum('6')">6</button>
+        <button type="button" class="num-key" onclick="pressNum('7')">7</button>
+        <button type="button" class="num-key" onclick="pressNum('8')">8</button>
+        <button type="button" class="num-key" onclick="pressNum('9')">9</button>
+        <div class="num-empty"></div>
+        <button type="button" class="num-key" onclick="pressNum('0')">0</button>
+        <button type="button" class="num-key" onclick="deleteNum()">
+          <i data-lucide="delete"></i>
+        </button>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button class="btn btn-crimson" onclick="verifyOtp()">Verifikasi</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4B: PIN KEAMANAN (OTOMATIS LANGSUNG PROSES DI DIGIT KE-6) -->
+    <section id="screen-pin" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="cancelPinFlow()">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Keamanan PIN</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="pin-shield-badge">
+        <i data-lucide="lock"></i>
+      </div>
+
+      <div class="auth-header" style="text-align: center;">
+        <h2 id="pin-title">Masukkan PIN COIN</h2>
+        <p id="pin-subtitle">Masukkan 6 digit PIN untuk melanjutkan.</p>
+      </div>
+
+      <div class="pin-dots" id="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <p class="pin-hint-text" id="pin-hint-text">PIN default demo: <strong>123456</strong></p>
+
+      <div class="numpad mt-auto">
+        <button type="button" class="num-key" onclick="pressPin('1')">1</button>
+        <button type="button" class="num-key" onclick="pressPin('2')">2</button>
+        <button type="button" class="num-key" onclick="pressPin('3')">3</button>
+        <button type="button" class="num-key" onclick="pressPin('4')">4</button>
+        <button type="button" class="num-key" onclick="pressPin('5')">5</button>
+        <button type="button" class="num-key" onclick="pressPin('6')">6</button>
+        <button type="button" class="num-key" onclick="pressPin('7')">7</button>
+        <button type="button" class="num-key" onclick="pressPin('8')">8</button>
+        <button type="button" class="num-key" onclick="pressPin('9')">9</button>
+        <div class="num-empty"></div>
+        <button type="button" class="num-key" onclick="pressPin('0')">0</button>
+        <button type="button" class="num-key" onclick="deletePin()">
+          <i data-lucide="delete"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: DASHBOARD -->
+    <section id="screen-dashboard" class="screen dashboard-screen">
+      <header class="brand-header">
+        <div class="coin-logo-sm"><span>C</span></div>
+        <span class="brand-text">coin.</span>
+      </header>
+
+      <div class="greeting">
+        <h2 id="dash-greeting">Halo, Rayisha!</h2>
+        <p>Bayar dan atur pengeluaranmu.</p>
+      </div>
+
+      <div class="balance-card">
+        <div class="balance-info">
+          <span class="badge-wallet">Dompet COIN</span>
+          <p class="balance-label">Saldo tersedia</p>
+          <h3 class="balance-amount" id="dash-balance">RP275.000</h3>
+          <button class="btn-topup-pill" onclick="openFeature('Isi Saldo')">+ Isi Saldomu</button>
+        </div>
+        <div class="balance-coin-graphic">
+          <span>C</span>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <button class="menu-item" onclick="openFeature('Transfer')">
+          <div class="menu-icon soft-pink"><i data-lucide="send"></i></div>
+          <span>Transfer</span>
+        </button>
+        <button class="menu-item" onclick="openFeature('QRIS')">
+          <div class="menu-icon bright-yellow"><i data-lucide="qr-code"></i></div>
+          <span>QRIS</span>
+        </button>
+        <button class="menu-item" onclick="openFeature('Tagihan')">
+          <div class="menu-icon soft-pink"><i data-lucide="receipt"></i></div>
+          <span>Tagihan</span>
+        </button>
+        <button class="menu-item" onclick="openFeature('Pulsa & Data')">
+          <div class="menu-icon bright-yellow"><i data-lucide="smartphone"></i></div>
+          <span>Pulsa & Data</span>
+        </button>
+        <button class="menu-item" onclick="openFeature('Minta Uang')">
+          <div class="menu-icon bright-yellow"><i data-lucide="message-square-more"></i></div>
+          <span>Minta Uang</span>
+        </button>
+        <button class="menu-item" onclick="openFeature('Tarik Tunai')">
+          <div class="menu-icon soft-pink"><i data-lucide="wallet-cards"></i></div>
+          <span>Tarik Tunai</span>
+        </button>
+        <button class="menu-item" onclick="openFeature('Promo')">
+          <div class="menu-icon bright-yellow"><i data-lucide="gift"></i></div>
+          <span>Promo</span>
+        </button>
+        <button class="menu-item" onclick="openFeature('Semua Fitur')">
+          <div class="menu-icon soft-pink"><i data-lucide="box"></i></div>
+          <span>Semua Fitur</span>
+        </button>
+      </div>
+
+      <div class="insight-banner" onclick="openFeature('Finance Insight')">
+        <div class="insight-left">
+          <i data-lucide="bar-chart-2"></i>
+          <div>
+            <h4>Finance Insight</h4>
+            <p id="dash-insight-sub">Rp1.245.000 terpakai (1 - 20 Nov)</p>
+          </div>
+        </div>
+        <i data-lucide="chevron-right"></i>
+      </div>
+
+      <div class="recent-section">
+        <div class="section-head">
+          <h4>Aktivitas Terbaru</h4>
+          <a href="#" onclick="openFeature('Aktivitas')">Lihat Semua</a>
+        </div>
+        <div id="recent-list" class="activity-list"></div>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-tab active" onclick="openFeature('Beranda')">
+          <div class="nav-pill"><i data-lucide="home"></i></div>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-tab" onclick="openFeature('Aktivitas')">
+          <div class="nav-pill"><i data-lucide="clock"></i></div>
+          <span>Aktivitas</span>
+        </button>
+        <button class="nav-scan-btn" onclick="openFeature('QRIS')">
+          <div class="scan-box"><i data-lucide="qr-code"></i></div>
+          <span>Scan</span>
+        </button>
+        <button class="nav-tab" onclick="openFeature('Finance Insight')">
+          <div class="nav-pill"><i data-lucide="bar-chart-2"></i></div>
+          <span>Insight</span>
+        </button>
+        <button class="nav-tab" onclick="openFeature('Profil')">
+          <div class="nav-pill"><i data-lucide="user"></i></div>
+          <span>Akun</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- SCREEN 6: PINDAI QRIS (SIMULASI KOPI KENANGAN RP28.000) -->
+    <section id="screen-qris" class="screen bg-plum">
+      <div class="top-nav">
+        <button class="btn-close-circle" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="x"></i>
+        </button>
+        <span class="nav-title text-white">Pindai QRIS</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <p class="qris-instruction">Arahkan kamera ke kode QR merchant</p>
+
+      <div class="qris-viewfinder-card">
+        <div class="qris-frame">
+          <svg viewBox="0 0 160 160" width="160" height="160" class="qr-mock-svg">
+            <rect width="160" height="160" fill="#FFFFFF" rx="4"/>
+            <rect x="12" y="12" width="36" height="36" fill="none" stroke="#421C1E" stroke-width="6"/>
+            <rect x="22" y="22" width="16" height="16" fill="#421C1E"/>
+            <rect x="112" y="12" width="36" height="36" fill="none" stroke="#421C1E" stroke-width="6"/>
+            <rect x="122" y="22" width="16" height="16" fill="#421C1E"/>
+            <rect x="12" y="112" width="36" height="36" fill="none" stroke="#421C1E" stroke-width="6"/>
+            <rect x="22" y="122" width="16" height="16" fill="#421C1E"/>
+            <path d="M60 12h14v14H60zm26 14h14v14H86zM60 40h14v14H60zm26 14h14v14H86zM12 60h14v14H12zm28 14h14v14H40zm28-14h14v14H68zm44 0h14v14h-14zm22 14h14v14h-14zM26 88h14v14H26zm42 0h14v14H68zm28 14h14v14H96zm38-14h14v14h-14zM60 116h14v14H60zm26 14h14v14H86zm38-14h14v14h-14zm-14 26h14v14h-14z" fill="#421C1E"/>
+          </svg>
+          <div class="scan-laser"></div>
+        </div>
+      </div>
+
+      <div class="qris-tools">
+        <button type="button" class="pill-dark-btn" onclick="alert('Pilih gambar QR dari galeri')">Galeri</button>
+        <button type="button" class="pill-dark-btn" id="btn-torch" onclick="toggleTorch()">Senter</button>
+      </div>
+
+      <div class="qris-sim-sheet mt-auto">
+        <div class="qris-sim-header">
+          <span class="qris-sim-badge">Simulasi Merchant Terdeteksi</span>
+          <span class="qris-sim-tag">QRIS</span>
+        </div>
+        <div class="qris-sim-merchant">
+          <div class="qris-merchant-icon"><i data-lucide="coffee"></i></div>
+          <div class="qris-merchant-info">
+            <h4>Kopi Kenangan</h4>
+            <span>NMID: ID1020039482110 · Jakarta</span>
+          </div>
+          <strong class="qris-merchant-price">Rp28.000</strong>
+        </div>
+        <button type="button" class="btn btn-yellow" onclick="processDemoQris()">Bayar ke Kopi Kenangan · Rp28.000</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: STATUS TRANSAKSI (QRIS / TAGIHAN / PULSA BERHASIL) -->
+    <section id="screen-qris-status" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Status Transaksi</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="status-hero">
+        <div class="check-badge">
+          <i data-lucide="check" stroke-width="3.5"></i>
+        </div>
+        <h2 id="qris-status-title">Pembayaran Berhasil</h2>
+        <p id="qris-status-subtitle">Pembayaran QRIS ke Kopi Kenangan selesai</p>
+      </div>
+
+      <div class="receipt-card">
+        <div class="receipt-row">
+          <span>Merchant / Tujuan</span>
+          <strong id="qris-status-merchant">Kopi Kenangan</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Nominal</span>
+          <strong id="qris-status-amount">Rp28.000</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Dibayar dengan</span>
+          <strong>Saldo COIN</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Biaya admin</span>
+          <strong id="qris-status-admin">Rp0</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Tanggal</span>
+          <strong id="qris-status-date">20 Nov 2026 09:41</strong>
+        </div>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="alert('Bukti transaksi berhasil disimpan!')">Lihat bukti</button>
+        <button type="button" class="btn btn-white-outline" onclick="navigateTo('screen-dashboard')">Ke Beranda</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 8: ISI SALDO (PILIH METODE) -->
+    <section id="screen-topup-method" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Top Up</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Pilih metode top up</h2>
+        <p>Isi saldo COIN lewat metode yang tersedia.</p>
+      </div>
+
+      <div class="method-list">
+        <label class="method-card selected" onclick="selectTopupMethod(this, 'Transfer bank', 'Virtual account BCA')">
+          <div class="method-left">
+            <i data-lucide="landmark" class="method-icon"></i>
+            <div>
+              <h4>Transfer bank</h4>
+              <span>Virtual account BCA</span>
+            </div>
+          </div>
+          <input type="radio" name="topup_method" checked />
+        </label>
+
+        <label class="method-card" onclick="selectTopupMethod(this, 'Kartu Debit', 'Debit Instan')">
+          <div class="method-left">
+            <i data-lucide="credit-card" class="method-icon"></i>
+            <div>
+              <h4>Kartu Debit</h4>
+            </div>
+          </div>
+          <input type="radio" name="topup_method" />
+        </label>
+
+        <label class="method-card" onclick="selectTopupMethod(this, 'Gerai Ritel', 'Alfamart / Indomaret')">
+          <div class="method-left">
+            <i data-lucide="store" class="method-icon"></i>
+            <div>
+              <h4>Gerai Ritel</h4>
+            </div>
+          </div>
+          <input type="radio" name="topup_method" />
+        </label>
+      </div>
+
+      <div class="info-banner-yellow">
+        Biaya admin tampil pada halaman rincian.
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="navigateTo('screen-topup-va')">Lanjut</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 9: ISI SALDO 2 (VIRTUAL ACCOUNT) -->
+    <section id="screen-topup-va" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-topup-method')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Top Up</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="va-bank-banner">
+        <div class="bca-logo-box">BCA</div>
+        <div>
+          <h4 id="va-method-title">Transfer bank</h4>
+          <span id="va-method-sub">Virtual account BCA</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Nomor Virtual Account</label>
+        <div class="va-copy-box">
+          <span id="va-number">1234 5678 9102</span>
+          <button type="button" class="btn-copy" onclick="copyVaNumber()" title="Salin VA">
+            <i data-lucide="copy"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="va-notice-pink">
+        Salin kode VA dan lakukan pembayaran sebelum 23:59 WIB.
+      </div>
+
+      <div class="va-total-box">
+        <span class="va-total-label">Total pembayaran</span>
+        <h3 class="va-total-amount">Rp 100.000</h3>
+      </div>
+
+      <div class="va-steps">
+        <h4>Cara pembayaran:</h4>
+        <div class="step-item"><span class="step-num">1</span><span>Salin nomor VA</span></div>
+        <div class="step-item"><span class="step-num">2</span><span>Buka aplikasi Bank BCA</span></div>
+        <div class="step-item"><span class="step-num">3</span><span>Lakukan pembayaran</span></div>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="confirmTopUp()">Cek Status Pembayaran</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 10: BERHASIL TOP UP -->
+    <section id="screen-topup-success" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Status Transaksi</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="status-hero">
+        <div class="check-badge">
+          <i data-lucide="check" stroke-width="3.5"></i>
+        </div>
+        <h2>Top Up Berhasil</h2>
+        <p>Saldo COIN kamu sudah bertambah</p>
+      </div>
+
+      <div class="receipt-card">
+        <div class="receipt-row">
+          <span>Metode</span>
+          <strong id="topup-res-method">Transfer bank BCA</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Nominal top up</span>
+          <strong>Rp100.000</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Biaya admin</span>
+          <strong>Rp0</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Saldo sekarang</span>
+          <strong id="topup-res-balance">Rp375.000</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Tanggal</span>
+          <strong id="topup-res-date">20 Nov 2026 09:41</strong>
+        </div>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="navigateTo('screen-dashboard')">Ke Beranda</button>
+        <button type="button" class="btn btn-white-outline" onclick="navigateTo('screen-topup-method')">Top Up Lagi</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 11: FINANCE INSIGHT -->
+    <section id="screen-insight" class="screen dashboard-screen">
+      <div class="header-with-menu">
+        <header class="brand-header">
+          <div class="coin-logo-sm"><span>C</span></div>
+          <span class="brand-text">coin.</span>
+        </header>
+        <button class="icon-plain-btn" onclick="navigateTo('screen-catatan')">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+
+      <h2 class="page-main-title">Finance Insight</h2>
+
+      <div class="period-pills">
+        <span class="pill-solid-pink">1-20 November 2026</span>
+        <button type="button" class="pill-outline-pink" onclick="alert('Filter periode 1-20 November 2026 aktif')">Ubah Periode</button>
+      </div>
+
+      <div class="insight-hero-card">
+        <span class="insight-card-label">Pengeluaran periode ini</span>
+        <h3 class="insight-card-amount" id="insight-total-expense">Rp1.245.000</h3>
+        <span class="insight-card-trend">↓10,1% dibanding 1-20 Oktober</span>
+      </div>
+
+      <div class="cashflow-grid">
+        <div class="mini-stat-card">
+          <span>Pemasukan</span>
+          <strong id="insight-total-income">Rp1.800.000</strong>
+        </div>
+        <div class="mini-stat-card">
+          <span>Arus Kas Bersih</span>
+          <strong id="insight-net-cashflow">+Rp555.000</strong>
+        </div>
+      </div>
+
+      <div class="trend-card">
+        <h4>Tren Pengeluaran</h4>
+        <div class="bar-chart-grid">
+          <div class="bar-col">
+            <span class="bar-val">Rp300rb</span>
+            <div class="bar-fill" style="height: 54px;"></div>
+            <span class="bar-lbl">1-5 Nov</span>
+          </div>
+          <div class="bar-col">
+            <span class="bar-val">Rp385rb</span>
+            <div class="bar-fill" style="height: 76px;"></div>
+            <span class="bar-lbl">6-10 Nov</span>
+          </div>
+          <div class="bar-col">
+            <span class="bar-val">Rp275rb</span>
+            <div class="bar-fill" style="height: 50px;"></div>
+            <span class="bar-lbl">11-15 Nov</span>
+          </div>
+          <div class="bar-col">
+            <span class="bar-val">Rp285rb</span>
+            <div class="bar-fill" style="height: 52px;"></div>
+            <span class="bar-lbl">16-20 Nov</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-banner mb-10" onclick="navigateTo('screen-kategori')">
+        <div class="insight-left">
+          <i data-lucide="utensils"></i>
+          <div>
+            <h4>Kategori Terbesar - Makanan</h4>
+            <p>Rp425.000 - 34% dari pengeluaran</p>
+          </div>
+        </div>
+        <i data-lucide="chevron-right"></i>
+      </div>
+
+      <div class="insight-banner mb-12" onclick="navigateTo('screen-budget')">
+        <div class="insight-left">
+          <i data-lucide="target"></i>
+          <div>
+            <h4>Budget bulan ini</h4>
+            <p>Rp950.000 dari Rp1.150.000</p>
+          </div>
+        </div>
+        <i data-lucide="chevron-right"></i>
+      </div>
+
+      <div class="insight-text-links">
+        <a href="#" onclick="navigateTo('screen-catatan')">Catat transaksi</a>
+        <span>•</span>
+        <a href="#" onclick="alert('Laporan keuangan bulan November 2026 berhasil diunduh (CSV/PDF)!')">Unduh laporan</a>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-tab" onclick="openFeature('Beranda')">
+          <div class="nav-pill"><i data-lucide="home"></i></div>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-tab" onclick="openFeature('Aktivitas')">
+          <div class="nav-pill"><i data-lucide="clock"></i></div>
+          <span>Aktivitas</span>
+        </button>
+        <button class="nav-scan-btn" onclick="openFeature('QRIS')">
+          <div class="scan-box"><i data-lucide="qr-code"></i></div>
+          <span>Scan</span>
+        </button>
+        <button class="nav-tab active" onclick="openFeature('Finance Insight')">
+          <div class="nav-pill"><i data-lucide="bar-chart-2"></i></div>
+          <span>Insight</span>
+        </button>
+        <button class="nav-tab" onclick="openFeature('Profil')">
+          <div class="nav-pill"><i data-lucide="user"></i></div>
+          <span>Akun</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- SCREEN 12: BUDGET BULANAN -->
+    <section id="screen-budget" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-insight')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Finance Insight</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Budget Bulanan</h2>
+        <p>Pantau batas pengeluaran tiap kategori.</p>
+      </div>
+
+      <div class="budget-hero-yellow">
+        <span class="budget-lbl">Budget terpakai</span>
+        <h3 class="budget-big" id="budget-used-total">Rp950.000</h3>
+        <span class="budget-sub" id="budget-limit-sub">Dari Rp1.150.000 - Sisa Rp200.000</span>
+      </div>
+
+      <div class="budget-list-card" id="budget-list-container">
+        <div class="budget-item">
+          <div class="budget-row-top">
+            <strong>Makanan & Minuman</strong>
+            <strong>85%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 85%;"></div>
+          </div>
+          <span class="budget-detail">Rp425.000 dari Rp500.000</span>
+        </div>
+
+        <div class="budget-item">
+          <div class="budget-row-top">
+            <strong>Transportasi</strong>
+            <strong>81%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 81%;"></div>
+          </div>
+          <span class="budget-detail">Rp285.000 dari Rp350.000</span>
+        </div>
+
+        <div class="budget-item">
+          <div class="budget-row-top">
+            <strong>Belanja</strong>
+            <strong>80%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: 80%;"></div>
+          </div>
+          <span class="budget-detail">Rp240.000 dari Rp300.000</span>
+        </div>
+      </div>
+
+      <div class="info-banner-yellow mt-14">
+        Budget makanan sudah melewati batas peringatan 80%
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="addNewBudgetPrompt()">Tambah Budget</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 13: KATEGORI PENGELUARAN -->
+    <section id="screen-kategori" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-insight')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Finance Insight</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Kategori Pengeluaran</h2>
+        <p>Pilih kategori untuk melihat transaksinya.</p>
+      </div>
+
+      <div class="period-pills">
+        <span class="pill-solid-pink">1-20 November 2026</span>
+        <button type="button" class="pill-outline-pink" onclick="alert('Periode 1-20 November 2026')">Ubah Periode</button>
+      </div>
+
+      <div class="insight-hero-card">
+        <span class="insight-card-label">Total Pengeluaran</span>
+        <h3 class="insight-card-amount" id="kategori-total-expense">Rp1.245.000</h3>
+        <div class="white-progress-track">
+          <div class="crimson-progress-bar" style="width: 66%;"></div>
+        </div>
+      </div>
+
+      <h4 class="sub-section-title">Rincian Kategori</h4>
+
+      <div class="category-breakdown-card">
+        <div class="cat-row" onclick="navigateTo('screen-aktivitas')">
+          <div class="cat-left">
+            <div class="act-icon"><i data-lucide="utensils"></i></div>
+            <div>
+              <h5>Makanan & Minuman</h5>
+              <span>34%</span>
+            </div>
+          </div>
+          <strong class="cat-amount">Rp425.000</strong>
+        </div>
+
+        <div class="cat-row" onclick="navigateTo('screen-aktivitas')">
+          <div class="cat-left">
+            <div class="act-icon"><i data-lucide="car"></i></div>
+            <div>
+              <h5>Transportasi</h5>
+              <span>23%</span>
+            </div>
+          </div>
+          <strong class="cat-amount">Rp285.000</strong>
+        </div>
+
+        <div class="cat-row" onclick="navigateTo('screen-aktivitas')">
+          <div class="cat-left">
+            <div class="act-icon"><i data-lucide="shopping-cart"></i></div>
+            <div>
+              <h5>Belanja</h5>
+              <span>19%</span>
+            </div>
+          </div>
+          <strong class="cat-amount">Rp240.000</strong>
+        </div>
+
+        <div class="cat-row" onclick="navigateTo('screen-aktivitas')">
+          <div class="cat-left">
+            <div class="act-icon"><i data-lucide="receipt"></i></div>
+            <div>
+              <h5>Tagihan & Digital</h5>
+              <span>16%</span>
+            </div>
+          </div>
+          <strong class="cat-amount">Rp195.000</strong>
+        </div>
+
+        <div class="cat-row" onclick="navigateTo('screen-aktivitas')">
+          <div class="cat-left">
+            <div class="act-icon"><i data-lucide="box"></i></div>
+            <div>
+              <h5>Lainnya</h5>
+              <span>8%</span>
+            </div>
+          </div>
+          <strong class="cat-amount">Rp100.000</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 14: CATAT TRANSAKSI -->
+    <section id="screen-catatan" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-insight')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Finance Insight</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Catat Transaksi</h2>
+        <p>Tambahkan transaksi dari luar COIN.</p>
+      </div>
+
+      <div class="type-toggle-pills">
+        <button type="button" class="toggle-pill active" id="pill-pengeluaran" onclick="setRecordType('expense')">Pengeluaran</button>
+        <button type="button" class="toggle-pill" id="pill-pemasukan" onclick="setRecordType('income')">Pemasukan</button>
+      </div>
+
+      <form id="form-catatan" class="auth-form" onsubmit="saveExternalTransaction(event)">
+        <div class="nominal-box-card">
+          <label for="cat-nominal">Nominal</label>
+          <div class="nominal-input-row">
+            <span>Rp</span>
+            <input type="number" id="cat-nominal" value="25000" min="1000" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="cat-kategori">Kategori</label>
+          <select id="cat-kategori" class="custom-select">
+            <option value="Makanan & Minuman">Makanan & Minuman</option>
+            <option value="Transportasi">Transportasi</option>
+            <option value="Belanja">Belanja</option>
+            <option value="Tagihan & Digital">Tagihan & Digital</option>
+            <option value="Gaji / Pemasukan">Gaji / Pemasukan</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cat-tanggal">Tanggal</label>
+          <input type="text" id="cat-tanggal" value="20 November 2026" required />
+        </div>
+
+        <div class="form-group">
+          <label for="cat-sumber">Sumber</label>
+          <input type="text" id="cat-sumber" value="Transfer Bank" required />
+        </div>
+
+        <div class="form-group">
+          <label for="cat-remarks">Remarks</label>
+          <input type="text" id="cat-remarks" value="Makan siang di Pagi Sore" required />
+        </div>
+
+        <div class="bottom-actions mt-auto">
+          <button type="submit" class="btn btn-crimson">Simpan Catatan</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SCREEN 15: AKTIVITAS -->
+    <section id="screen-aktivitas" class="screen dashboard-screen">
+      <div class="header-with-menu">
+        <header class="brand-header">
+          <div class="coin-logo-sm"><span>C</span></div>
+          <span class="brand-text">coin.</span>
+        </header>
+        <button class="icon-bell-btn" onclick="alert('Belum ada notifikasi baru')">
+          <i data-lucide="bell"></i>
+        </button>
+      </div>
+
+      <div class="greeting">
+        <h2>Aktivitas</h2>
+        <p>Cek transaksi, pesanan, dan permintaan uang.</p>
+      </div>
+
+      <div class="activity-tabs">
+        <button type="button" class="act-tab-pill active" onclick="switchActivityTab(this, 'Transaksi')">Transaksi</button>
+        <button type="button" class="act-tab-pill" onclick="switchActivityTab(this, 'Pesanan')">Pesanan</button>
+        <button type="button" class="act-tab-pill" onclick="switchActivityTab(this, 'Permintaan')">Permintaan</button>
+      </div>
+
+      <div class="search-box-wrap">
+        <input type="text" id="search-activity-input" placeholder="Cari transaksi atau merchant" oninput="filterActivities()" />
+      </div>
+
+      <div class="filter-dropdown-row">
+        <button type="button" class="filter-chip" onclick="filterActivities()">Maret 2026 ▾</button>
+        <button type="button" class="filter-chip" onclick="filterActivities()">Jenis ▾</button>
+        <button type="button" class="filter-chip" onclick="filterActivities()">Status ▾</button>
+      </div>
+
+      <div id="full-activity-container"></div>
+
+      <nav class="bottom-nav">
+        <button class="nav-tab" onclick="openFeature('Beranda')">
+          <div class="nav-pill"><i data-lucide="home"></i></div>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-tab active" onclick="openFeature('Aktivitas')">
+          <div class="nav-pill"><i data-lucide="clock"></i></div>
+          <span>Aktivitas</span>
+        </button>
+        <button class="nav-scan-btn" onclick="openFeature('QRIS')">
+          <div class="scan-box"><i data-lucide="qr-code"></i></div>
+          <span>Scan</span>
+        </button>
+        <button class="nav-tab" onclick="openFeature('Finance Insight')">
+          <div class="nav-pill"><i data-lucide="bar-chart-2"></i></div>
+          <span>Insight</span>
+        </button>
+        <button class="nav-tab" onclick="openFeature('Profil')">
+          <div class="nav-pill"><i data-lucide="user"></i></div>
+          <span>Akun</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- SCREEN 16: TRANSFER (PILIH PENERIMA) -->
+    <section id="screen-transfer" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Transfer</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Pilih penerima</h2>
+        <p>Kirim saldo ke pengguna COIN atau rekening bank.</p>
+      </div>
+
+      <div class="type-toggle-pills">
+        <button type="button" class="toggle-pill active" id="tf-mode-coin" onclick="setTransferMode('coin')">Ke pengguna COIN</button>
+        <button type="button" class="toggle-pill" id="tf-mode-bank" onclick="setTransferMode('bank')">Ke rekening bank</button>
+      </div>
+
+      <div class="form-group">
+        <label for="tf-search-contact">Nomor HP</label>
+        <input type="text" id="tf-search-contact" placeholder="Cari kontak.." oninput="filterContacts()" />
+      </div>
+
+      <h4 class="sub-section-title">Kontak tersimpan</h4>
+
+      <div class="method-list" id="contact-list">
+        <label class="method-card selected" onclick="selectRecipient(this, 'Tafta Aurinnisa', '+62 812 — 345')">
+          <div class="method-left">
+            <i data-lucide="user" class="method-icon"></i>
+            <div>
+              <h4>Tafta Aurinnisa</h4>
+              <span>+62 812 — 345</span>
+            </div>
+          </div>
+          <input type="radio" name="tf_recipient" checked />
+        </label>
+
+        <label class="method-card" onclick="selectRecipient(this, 'Kayla Salsabila', '+62 867 — 890')">
+          <div class="method-left">
+            <i data-lucide="user" class="method-icon"></i>
+            <div>
+              <h4>Kayla Salsabila</h4>
+              <span>+62 867 — 890</span>
+            </div>
+          </div>
+          <input type="radio" name="tf_recipient" />
+        </label>
+
+        <label class="method-card" onclick="selectRecipient(this, 'Dzakwan Qinthara', '+62 823 — 678')">
+          <div class="method-left">
+            <i data-lucide="user" class="method-icon"></i>
+            <div>
+              <h4>Dzakwan Qinthara</h4>
+              <span>+62 823 — 678</span>
+            </div>
+          </div>
+          <input type="radio" name="tf_recipient" />
+        </label>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="goToTransferNominal()">Lanjut</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 17: TRANSFER 2 (NOMINAL) -->
+    <section id="screen-transfer-amount" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-transfer')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Transfer</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="recipient-highlight-card">
+        <div class="recipient-avatar-box">
+          <i data-lucide="user"></i>
+        </div>
+        <div>
+          <h4 id="tf2-name">Tafta Aurinnisa</h4>
+          <span id="tf2-phone">+62 812 — 345</span>
+        </div>
+      </div>
+
+      <form class="auth-form" onsubmit="submitTransfer(event)">
+        <div class="form-group">
+          <label for="tf2-nominal">Nominal transfer</label>
+          <div class="inline-rp-input">
+            <span>Rp</span>
+            <input type="number" id="tf2-nominal" value="50000" min="1000" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tf2-note">Pesan (Opsional)</label>
+          <input type="text" id="tf2-note" placeholder="Tulis pesan..." />
+        </div>
+
+        <div class="bottom-actions mt-auto">
+          <button type="submit" class="btn btn-crimson">Kirim</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SCREEN 18: BERHASIL TRANSFER (BUKTI TRANSFER) -->
+    <section id="screen-transfer-success" class="screen bg-soft-blush">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Bukti Transfer</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="ticket-receipt-card">
+        <div class="check-badge-sm">
+          <i data-lucide="check" stroke-width="3.5"></i>
+        </div>
+        <h3 class="ticket-title">Transfer Berhasil</h3>
+        <div class="ticket-amount" id="tf-res-amount">Rp50.000</div>
+        <div class="ticket-date" id="tf-res-date">20 Nov 2026 · 09:41</div>
+
+        <div class="ticket-divider">
+          <span class="notch-left"></span>
+          <span class="notch-right"></span>
+        </div>
+
+        <div class="ticket-rows">
+          <div class="receipt-row"><span>Penerima</span><strong id="tf-res-name">Tafta Aurinnisa</strong></div>
+          <div class="receipt-row"><span>Nomor HP</span><strong id="tf-res-phone">+62 812 — 345</strong></div>
+          <div class="receipt-row"><span>Sumber dana</span><strong>Saldo COIN</strong></div>
+          <div class="receipt-row"><span>Nominal</span><strong id="tf-res-nom-sub">Rp50.000</strong></div>
+          <div class="receipt-row"><span>Biaya admin</span><strong>Rp0</strong></div>
+          <div class="receipt-row"><span>No. referensi</span><strong id="tf-res-ref">COIN2611200941</strong></div>
+        </div>
+
+        <div class="ticket-divider">
+          <span class="notch-left"></span>
+          <span class="notch-right"></span>
+        </div>
+
+        <div class="ticket-total-row">
+          <strong>Total transfer</strong>
+          <strong class="crimson-text" id="tf-res-total">Rp50.000</strong>
+        </div>
+      </div>
+
+      <p class="ticket-hint">Simpan bukti ini sebagai tanda transaksi.</p>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="alert('Bukti transfer berhasil dibagikan!')">Bagikan bukti</button>
+        <button type="button" class="btn btn-white-outline" onclick="navigateTo('screen-dashboard')">Ke Beranda</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 19: MINTA UANG -->
+    <section id="screen-minta-uang" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Minta uang</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Minta uang</h2>
+        <p>Kirim permintaan pembayaran ke pengguna COIN.</p>
+      </div>
+
+      <form class="auth-form" onsubmit="submitRequestMoney(event)">
+        <div class="form-group">
+          <label for="req-from">Minta dari</label>
+          <select id="req-from" class="custom-select">
+            <option value="Naya Putri · +62 813 ···· 2200">Naya Putri · +62 813 ···· 2200</option>
+            <option value="Tafta Aurinnisa · +62 812 ···· 345">Tafta Aurinnisa · +62 812 ···· 345</option>
+            <option value="Kayla Salsabila · +62 867 ···· 890">Kayla Salsabila · +62 867 ···· 890</option>
+          </select>
+        </div>
+
+        <div class="nominal-box-card">
+          <label for="req-nominal">Nominal permintaan</label>
+          <div class="nominal-input-row">
+            <span>Rp</span>
+            <input type="number" id="req-nominal" value="35000" min="1000" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="req-note">Catatan</label>
+          <input type="text" id="req-note" value="Patungan makan siang" required />
+        </div>
+
+        <div class="bottom-actions mt-auto">
+          <button type="submit" class="btn btn-crimson">Kirim permintaan</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SCREEN 20: TAGIHAN (PILIH KATEGORI TAGIHAN) -->
+    <section id="screen-tagihan" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Tagihan</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Tagihan & langganan</h2>
+        <p>Bayar dan pantau tagihan rutin.</p>
+      </div>
+
+      <div class="insight-banner" onclick="openBillDetail('Internet Rumah', 'IND-99201844', 250000, 'wifi')">
+        <div class="insight-left">
+          <div class="white-circle-ic"><i data-lucide="calendar-clock"></i></div>
+          <div>
+            <h4>Jatuh tempo berikutnya</h4>
+            <p>Internet rumah 25 Nov · Rp250.000</p>
+          </div>
+        </div>
+        <i data-lucide="chevron-right"></i>
+      </div>
+
+      <h4 class="sub-section-title">Bayar Tagihan</h4>
+
+      <div class="quick-grid">
+        <button class="menu-item" onclick="openBillDetail('Listrik PLN', '54210089412', 128500, 'zap')">
+          <div class="menu-icon soft-pink"><i data-lucide="zap"></i></div>
+          <span>Listrik</span>
+        </button>
+        <button class="menu-item" onclick="openBillDetail('Air / PDAM', '0084912031', 85000, 'droplet')">
+          <div class="menu-icon bright-yellow"><i data-lucide="droplet"></i></div>
+          <span>Air / PDAM</span>
+        </button>
+        <button class="menu-item" onclick="openBillDetail('Internet Rumah', 'IND-99201844', 250000, 'wifi')">
+          <div class="menu-icon soft-pink"><i data-lucide="wifi"></i></div>
+          <span>Internet</span>
+        </button>
+        <button class="menu-item" onclick="openBillDetail('BPJS Kesehatan', '0001482910442', 70000, 'plus-square')">
+          <div class="menu-icon bright-yellow"><i data-lucide="plus-square"></i></div>
+          <span>BPJS</span>
+        </button>
+        <button class="menu-item" onclick="openBillDetail('Pascabayar', '081234567899', 110000, 'smartphone')">
+          <div class="menu-icon bright-yellow"><i data-lucide="smartphone"></i></div>
+          <span>Pascabayar</span>
+        </button>
+        <button class="menu-item" onclick="openBillDetail('Uang Elektronik', '603298110492', 50000, 'credit-card')">
+          <div class="menu-icon soft-pink"><i data-lucide="credit-card"></i></div>
+          <span>Uang elektronik</span>
+        </button>
+        <button class="menu-item" onclick="openBillDetail('Voucher Game', 'ID-84920192', 30000, 'gamepad-2')">
+          <div class="menu-icon bright-yellow"><i data-lucide="gamepad-2"></i></div>
+          <span>Voucher game</span>
+        </button>
+        <button class="menu-item" onclick="openBillDetail('Tagihan Lain', 'BILL-771029', 45000, 'receipt')">
+          <div class="menu-icon soft-pink"><i data-lucide="receipt"></i></div>
+          <span>Tagihan lain</span>
+        </button>
+      </div>
+
+      <h4 class="sub-section-title">Tagihan Tersimpan</h4>
+
+      <div class="category-breakdown-card mb-16">
+        <div class="cat-row" onclick="openBillDetail('Internet Rumah', 'IND-99201844', 250000, 'wifi')">
+          <div class="cat-left">
+            <div class="act-icon"><i data-lucide="wifi"></i></div>
+            <div>
+              <h5>Internet Rumah</h5>
+              <span>Jatuh tempo 25 Nov</span>
+            </div>
+          </div>
+          <strong class="cat-amount">Rp250.000</strong>
+        </div>
+
+        <div class="cat-row" onclick="openBillDetail('PLN Rumah', '54210089412', 128500, 'zap')">
+          <div class="cat-left">
+            <div class="act-icon"><i data-lucide="zap"></i></div>
+            <div>
+              <h5>PLN Rumah</h5>
+              <span>Pascabayar ****2100</span>
+            </div>
+          </div>
+          <strong class="cat-amount">Rp128.500</strong>
+        </div>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="openBillDetail('Listrik PLN', '54210089412', 128500, 'zap')">Bayar Tagihan Baru</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 20B: RINCIAN TAGIHAN (SEBELUM PIN) -->
+    <section id="screen-tagihan-detail" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-tagihan')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Rincian Tagihan</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="recipient-highlight-card">
+        <div class="recipient-avatar-box" id="bill-det-icon-box">
+          <i data-lucide="zap"></i>
+        </div>
+        <div>
+          <h4 id="bill-det-title">Listrik PLN</h4>
+          <span id="bill-det-sub">Tagihan Pascabayar</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="bill-customer-id">Nomor Meter / ID Pelanggan</label>
+        <input type="text" id="bill-customer-id" value="54210089412" />
+      </div>
+
+      <div class="receipt-card mb-16">
+        <div class="receipt-row">
+          <span>Nama Pelanggan</span>
+          <strong id="bill-det-holder">RAYISHA AZZAHRA</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Periode Tagihan</span>
+          <strong>November 2026</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Tagihan</span>
+          <strong id="bill-det-base">Rp128.500</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Biaya admin</span>
+          <strong>Rp1.500</strong>
+        </div>
+        <hr class="pink-hr" style="margin:4px 0;" />
+        <div class="receipt-row">
+          <strong>Total bayar</strong>
+          <strong class="crimson-text" style="font-size:17px;" id="bill-det-total">Rp130.000</strong>
+        </div>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="proceedPayBill()">Bayar Sekarang</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 21: PULSA DAN DATA (LANGKAH 1: PILIH JENIS & DAFTAR PAKET) -->
+    <section id="screen-pulsa" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Produk Digital</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Isi pulsa & data</h2>
+        <p>Pilih kebutuhan dan paket untuk nomor HP kamu.</p>
+      </div>
+
+      <div class="method-list">
+        <label class="method-card selected" id="card-type-pulsa" onclick="selectDigitalType('Pulsa')">
+          <div class="method-left">
+            <i data-lucide="smartphone" class="method-icon"></i>
+            <div>
+              <h4>Pulsa</h4>
+              <span>Isi pulsa semua operator</span>
+            </div>
+          </div>
+          <input type="radio" name="digital_type" id="radio-pulsa" checked />
+        </label>
+
+        <label class="method-card" id="card-type-data" onclick="selectDigitalType('Paket data')">
+          <div class="method-left">
+            <i data-lucide="wifi" class="method-icon"></i>
+            <div>
+              <h4>Paket data</h4>
+              <span>Paket internet untuk nomor HP</span>
+            </div>
+          </div>
+          <input type="radio" name="digital_type" id="radio-data" />
+        </label>
+      </div>
+
+      <h4 class="sub-section-title" id="digital-catalog-title">Pilih Nominal Pulsa</h4>
+
+      <div class="digital-product-grid mb-16" id="digital-product-grid"></div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="goToDigitalCheckout()">Lanjut ke Nomor HP</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 21B: PULSA DAN DATA (LANGKAH 2: KONFIRMASI NOMOR & PRODUK SEBELUM PIN) -->
+    <section id="screen-pulsa-confirm" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-pulsa')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Konfirmasi Produk</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Rincian pembelian</h2>
+        <p>Pastikan nomor HP dan produk digital sudah sesuai.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="pulsa-phone">Nomor HP Tujuan</label>
+        <input type="tel" id="pulsa-phone" value="+62 812 3456 7899" />
+      </div>
+
+      <div class="info-banner-yellow mb-16">
+        Nomor terdeteksi sebagai Telkomsel
+      </div>
+
+      <div class="receipt-card mb-16">
+        <div class="receipt-row">
+          <span>Jenis layanan</span>
+          <strong id="dig-conf-type">Pulsa</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Produk dipilih</span>
+          <strong id="dig-conf-product">Pulsa Rp10.000</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Harga</span>
+          <strong id="dig-conf-price">Rp11.500</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Biaya admin</span>
+          <strong>Rp0</strong>
+        </div>
+        <hr class="pink-hr" style="margin:4px 0;" />
+        <div class="receipt-row">
+          <strong>Total bayar</strong>
+          <strong class="crimson-text" style="font-size:17px;" id="dig-conf-total">Rp11.500</strong>
+        </div>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="payDigitalProduct()">Bayar Sekarang</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 22: TARIK TUNAI 1 (PILIH METODE) -->
+    <section id="screen-tarik-tunai" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Tarik Tunai</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Pilih metode tarik tunai</h2>
+        <p>Pilih metode tarik tunai yang ingin kamu lakukan.</p>
+      </div>
+
+      <div class="accordion-header-card">
+        <div class="method-left">
+          <i data-lucide="landmark"></i>
+          <div>
+            <h4>Transfer Bank</h4>
+            <span>Tarik tunai melalui rekening bank</span>
+          </div>
+        </div>
+        <i data-lucide="chevron-down"></i>
+      </div>
+
+      <div class="compact-radio-list">
+        <label class="compact-radio-row" onclick="selectWithdrawChannel(this, 'BCA')"><span>BCA</span><input type="radio" name="wd_channel" /></label>
+        <label class="compact-radio-row" onclick="selectWithdrawChannel(this, 'BRI')"><span>BRI</span><input type="radio" name="wd_channel" /></label>
+        <label class="compact-radio-row" onclick="selectWithdrawChannel(this, 'BNI')"><span>BNI</span><input type="radio" name="wd_channel" /></label>
+        <label class="compact-radio-row" onclick="selectWithdrawChannel(this, 'Mandiri')"><span>Mandiri</span><input type="radio" name="wd_channel" /></label>
+        <label class="compact-radio-row" onclick="selectWithdrawChannel(this, 'Bank Lainnya')"><span>Bank Lainnya</span><input type="radio" name="wd_channel" /></label>
+      </div>
+
+      <div class="accordion-header-card mt-12">
+        <div class="method-left">
+          <i data-lucide="store"></i>
+          <div>
+            <h4>Merchant</h4>
+            <span>Tarik tunai di merchant terdekat</span>
+          </div>
+        </div>
+        <i data-lucide="chevron-down"></i>
+      </div>
+
+      <div class="compact-radio-list mb-16">
+        <label class="compact-radio-row selected" onclick="selectWithdrawChannel(this, 'Indomaret')"><span>Indomaret</span><input type="radio" name="wd_channel" checked /></label>
+        <label class="compact-radio-row" onclick="selectWithdrawChannel(this, 'Alfamart')"><span>Alfamart</span><input type="radio" name="wd_channel" /></label>
+        <label class="compact-radio-row" onclick="selectWithdrawChannel(this, 'Alfamidi')"><span>Alfamidi</span><input type="radio" name="wd_channel" /></label>
+        <label class="compact-radio-row" onclick="selectWithdrawChannel(this, 'Lawson')"><span>Lawson</span><input type="radio" name="wd_channel" /></label>
+        <label class="compact-radio-row" onclick="selectWithdrawChannel(this, 'DanDan')"><span>DanDan</span><input type="radio" name="wd_channel" /></label>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="navigateTo('screen-tarik-tunai-nominal')">Lanjut</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 23: TARIK TUNAI 2 (NOMINAL) -->
+    <section id="screen-tarik-tunai-nominal" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-tarik-tunai')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Tarik Tunai</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="va-bank-banner justify-between" onclick="navigateTo('screen-tarik-tunai')" style="cursor:pointer;">
+        <div class="method-left">
+          <div class="indomaret-badge" id="wd-channel-badge">Indomaret</div>
+          <div>
+            <h4 id="wd-channel-title">Indomaret</h4>
+            <span>Biaya admin Rp2.000</span>
+          </div>
+        </div>
+        <i data-lucide="chevron-right"></i>
+      </div>
+
+      <div class="auth-header mb-10">
+        <h4 style="font-size:15px;">Masukkan nominal</h4>
+        <p style="font-size:12px;">Tentukan jumlah uang yang ingin ditarik.</p>
+      </div>
+
+      <div class="nominal-box-card">
+        <div class="nominal-input-row">
+          <span>Rp</span>
+          <input type="number" id="wd-nominal-input" value="50000" min="50000" step="50000" oninput="updateWithdrawSummary()" />
+        </div>
+      </div>
+
+      <div class="activity-tabs">
+        <button type="button" class="act-tab-pill active" onclick="setWithdrawPreset(this, 50000)">Rp50.000</button>
+        <button type="button" class="act-tab-pill" onclick="setWithdrawPreset(this, 100000)">Rp100.000</button>
+        <button type="button" class="act-tab-pill" onclick="setWithdrawPreset(this, 200000)">Rp200.000</button>
+      </div>
+
+      <div class="withdraw-summary-card">
+        <div class="receipt-row">
+          <span>Biaya admin</span>
+          <strong>Rp2.000</strong>
+        </div>
+        <hr class="pink-hr" />
+        <div class="receipt-row">
+          <strong>Total yang dipotong</strong>
+          <strong class="crimson-text" style="font-size:20px;" id="wd-total-deduct">Rp52.000</strong>
+        </div>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="confirmWithdraw()">Konfirmasi</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 24: SEMUA FITUR -->
+    <section id="screen-semua-fitur" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Semua Fitur</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <h2 class="page-main-title" style="margin-top:0;">Semua Fitur</h2>
+
+      <div class="search-box-wrap">
+        <input type="text" placeholder="Cari fitur COIN" />
+      </div>
+
+      <h4 class="sub-section-title">Dompet & Pembayaran</h4>
+      <div class="quick-grid">
+        <button class="menu-item" onclick="openFeature('Isi Saldo')"><div class="menu-icon soft-pink"><i data-lucide="plus-circle"></i></div><span>Top Up</span></button>
+        <button class="menu-item" onclick="openFeature('Transfer')"><div class="menu-icon bright-yellow"><i data-lucide="send"></i></div><span>Transfer</span></button>
+        <button class="menu-item" onclick="openFeature('QRIS')"><div class="menu-icon soft-pink"><i data-lucide="qr-code"></i></div><span>Bayar QRIS</span></button>
+        <button class="menu-item" onclick="openFeature('QRIS')"><div class="menu-icon bright-yellow"><i data-lucide="wifi"></i></div><span>QRIS Tap</span></button>
+        <button class="menu-item" onclick="openFeature('Minta Uang')"><div class="menu-icon bright-yellow"><i data-lucide="message-square-more"></i></div><span>Minta Uang</span></button>
+        <button class="menu-item" onclick="openFeature('Minta Uang')"><div class="menu-icon soft-pink"><i data-lucide="receipt"></i></div><span>Split Bill</span></button>
+        <button class="menu-item" onclick="openFeature('Tarik Tunai')"><div class="menu-icon bright-yellow"><i data-lucide="wallet-cards"></i></div><span>Tarik Tunai</span></button>
+        <button class="menu-item" onclick="openFeature('Isi Saldo')"><div class="menu-icon soft-pink"><i data-lucide="credit-card"></i></div><span>Metode Bayar</span></button>
+      </div>
+
+      <h4 class="sub-section-title">Kebutuhan Harian</h4>
+      <div class="quick-grid">
+        <button class="menu-item" onclick="openFeature('Tagihan')"><div class="menu-icon soft-pink"><i data-lucide="receipt"></i></div><span>Tagihan</span></button>
+        <button class="menu-item" onclick="openFeature('Pulsa & Data')"><div class="menu-icon bright-yellow"><i data-lucide="smartphone"></i></div><span>Pulsa & Data</span></button>
+        <button class="menu-item" onclick="openFeature('QRIS')"><div class="menu-icon soft-pink"><i data-lucide="car"></i></div><span>Transportasi</span></button>
+        <button class="menu-item" onclick="openFeature('QRIS')"><div class="menu-icon bright-yellow"><i data-lucide="utensils"></i></div><span>Makanan</span></button>
+        <button class="menu-item" onclick="openFeature('QRIS')"><div class="menu-icon bright-yellow"><i data-lucide="shopping-cart"></i></div><span>Belanja</span></button>
+        <button class="menu-item" onclick="openFeature('QRIS')"><div class="menu-icon soft-pink"><i data-lucide="box"></i></div><span>Kirim Barang</span></button>
+        <button class="menu-item" onclick="openFeature('QRIS')"><div class="menu-icon bright-yellow"><i data-lucide="bus"></i></div><span>Transit</span></button>
+        <button class="menu-item" onclick="openFeature('Transfer')"><div class="menu-icon soft-pink"><i data-lucide="heart"></i></div><span>Donasi</span></button>
+      </div>
+
+      <h4 class="sub-section-title">Keuangan & Reward</h4>
+      <div class="quick-grid">
+        <button class="menu-item" onclick="openFeature('Finance Insight')"><div class="menu-icon soft-pink"><i data-lucide="bar-chart-2"></i></div><span>Insight</span></button>
+        <button class="menu-item" onclick="navigateTo('screen-budget')"><div class="menu-icon bright-yellow"><i data-lucide="piggy-bank"></i></div><span>Kantong</span></button>
+        <button class="menu-item" onclick="openFeature('Promo')"><div class="menu-icon soft-pink"><i data-lucide="gift"></i></div><span>Promo</span></button>
+        <button class="menu-item" onclick="openFeature('Tagihan')"><div class="menu-icon bright-yellow"><i data-lucide="refresh-cw"></i></div><span>Langganan</span></button>
+      </div>
+    </section>
+
+    <!-- SCREEN 25: PROFIL -->
+    <section id="screen-profil" class="screen dashboard-screen">
+      <div class="header-with-menu" style="margin-bottom: 18px;">
+        <header class="brand-header">
+          <div class="coin-logo-sm"><span>C</span></div>
+          <span class="brand-text">coin.</span>
+        </header>
+        <button class="icon-bell-btn" onclick="alert('Belum ada notifikasi baru')">
+          <i data-lucide="bell"></i>
+        </button>
+      </div>
+
+      <div class="profile-hero-card">
+        <div class="profile-left">
+          <div class="profile-avatar-circle">
+            <i data-lucide="user"></i>
+          </div>
+          <div>
+            <h4 id="profile-full-name">Rayisha Azzahra</h4>
+            <span id="profile-phone-display">081234567890</span>
+          </div>
+        </div>
+        <i data-lucide="chevron-right"></i>
+      </div>
+
+      <div class="profile-menu-group">
+        <div class="profile-row" onclick="alert('Pengaturan keamanan & PIN COIN')">
+          <div class="profile-row-left"><i data-lucide="settings"></i><span>Pengaturan</span></div>
+          <i data-lucide="chevron-right"></i>
+        </div>
+        <hr class="pink-hr-light" />
+        <div class="profile-row" onclick="alert('Pusat Bantuan & FAQ COIN')">
+          <div class="profile-row-left"><i data-lucide="help-circle"></i><span>Bantuan & FAQ</span></div>
+          <i data-lucide="chevron-right"></i>
+        </div>
+      </div>
+
+      <h4 class="sub-section-title">Lainnya</h4>
+
+      <div class="profile-menu-group mb-16">
+        <div class="profile-row" onclick="alert('Syarat & Ketentuan Layanan COIN')">
+          <div class="profile-row-left"><i data-lucide="file-text"></i><span>Syarat & Ketentuan</span></div>
+          <i data-lucide="chevron-right"></i>
+        </div>
+        <hr class="pink-hr-light" />
+        <div class="profile-row" onclick="alert('Kebijakan Privasi & Perlindungan Data Supabase RLS')">
+          <div class="profile-row-left"><i data-lucide="shield"></i><span>Kebijakan Privasi</span></div>
+          <i data-lucide="chevron-right"></i>
+        </div>
+      </div>
+
+      <div class="profile-hero-card" style="padding: 14px 16px;" onclick="alert('Menghubungkan ke Live Chat Customer Service COIN...')">
+        <div class="profile-left">
+          <div class="profile-avatar-circle" style="width:44px; height:44px;">
+            <i data-lucide="headset"></i>
+          </div>
+          <div>
+            <h4>Butuh Bantuan?</h4>
+            <span>Tim kami siap membantu kamu</span>
+          </div>
+        </div>
+        <i data-lucide="chevron-right"></i>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-white-outline" onclick="navigateTo('screen-welcome')">Keluar Akun</button>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-tab" onclick="openFeature('Beranda')">
+          <div class="nav-pill"><i data-lucide="home"></i></div>
+          <span>Beranda</span>
+        </button>
+        <button class="nav-tab" onclick="openFeature('Aktivitas')">
+          <div class="nav-pill"><i data-lucide="clock"></i></div>
+          <span>Aktivitas</span>
+        </button>
+        <button class="nav-scan-btn" onclick="openFeature('QRIS')">
+          <div class="scan-box"><i data-lucide="qr-code"></i></div>
+          <span>Scan</span>
+        </button>
+        <button class="nav-tab" onclick="openFeature('Finance Insight')">
+          <div class="nav-pill"><i data-lucide="bar-chart-2"></i></div>
+          <span>Insight</span>
+        </button>
+        <button class="nav-tab active" onclick="openFeature('Profil')">
+          <div class="nav-pill"><i data-lucide="user"></i></div>
+          <span>Akun</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- SCREEN 26: PROMO & REWARD -->
+    <section id="screen-promo" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Promo</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Promo & reward</h2>
+        <p>Cek penawaran dan poin COIN kamu.</p>
+      </div>
+
+      <div class="promo-hero-yellow" onclick="openFeature('QRIS')">
+        <div>
+          <span class="promo-badge-white">Promo QRIS</span>
+          <h3>Cashback 10%<br>di Kopi Kenangan</h3>
+          <span class="promo-period">20-30 November 2026</span>
+        </div>
+        <div class="promo-gift-box">
+          <i data-lucide="gift"></i>
+        </div>
+      </div>
+
+      <h4 class="sub-section-title">Reward kamu</h4>
+      <div class="method-card mb-16" onclick="alert('Kamu memiliki 120 poin COIN (setara Rp12.000) yang dapat ditukarkan saat pembayaran QRIS!')">
+        <div class="method-left">
+          <div class="act-icon"><i data-lucide="star"></i></div>
+          <div>
+            <h4>120 poin COIN</h4>
+            <span>Poin simulasi</span>
+          </div>
+        </div>
+        <i data-lucide="chevron-right"></i>
+      </div>
+
+      <h4 class="sub-section-title">Penawaran lainnya</h4>
+      <div class="method-card" onclick="openFeature('Pulsa & Data')">
+        <div class="method-left">
+          <div class="act-icon"><i data-lucide="ticket"></i></div>
+          <div>
+            <h4>Voucher paket data</h4>
+            <span>Potongan Rp5.000</span>
+          </div>
+        </div>
+        <i data-lucide="chevron-right"></i>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

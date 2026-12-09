@@ -82,7 +82,7 @@
       </form>
     </section>
 
-    <!-- SCREEN 3: REGISTER -->
+    <!-- SCREEN 3: REGISTER + PERSETUJUAN PENGGUNAAN DATA -->
     <section id="screen-register" class="screen">
       <div class="top-nav">
         <button class="btn-back" onclick="navigateTo('screen-welcome')">
@@ -110,6 +110,11 @@
           <label for="reg-password">Kata sandi</label>
           <input type="password" id="reg-password" placeholder="Minimal 6 karakter" required />
         </div>
+
+        <label class="consent-check-box" for="reg-consent">
+          <input type="checkbox" id="reg-consent" required />
+          <span>Saya telah membaca dan menyetujui <a href="#" onclick="event.preventDefault(); navigateTo('screen-terms')">Syarat &amp; Ketentuan</a> serta <a href="#" onclick="event.preventDefault(); navigateTo('screen-privacy')">Kebijakan Privasi</a> COIN.</span>
+        </label>
 
         <div class="form-footer">
           <button type="submit" class="btn btn-crimson">Kirim kode OTP</button>
@@ -238,6 +243,18 @@
         </div>
       </div>
 
+      <!-- BANNER STATUS KYC DI BERANDA -->
+      <div class="kyc-status-strip" id="dash-kyc-banner" onclick="openKycFlow()">
+        <div class="kyc-strip-left">
+          <div class="kyc-strip-icon" id="dash-kyc-icon"><i data-lucide="shield-alert"></i></div>
+          <div>
+            <h5 id="dash-kyc-title">Verifikasi Identitas (KYC)</h5>
+            <span id="dash-kyc-sub">Belum terverifikasi · Lengkapi KTP &amp; selfie</span>
+          </div>
+        </div>
+        <span class="kyc-pill-badge" id="dash-kyc-badge">Verifikasi</span>
+      </div>
+
       <div class="quick-grid">
         <button class="menu-item" onclick="openFeature('Transfer')">
           <div class="menu-icon soft-pink"><i data-lucide="send"></i></div>
@@ -253,7 +270,7 @@
         </button>
         <button class="menu-item" onclick="openFeature('Pulsa & Data')">
           <div class="menu-icon bright-yellow"><i data-lucide="smartphone"></i></div>
-          <span>Pulsa & Data</span>
+          <span>Pulsa &amp; Data</span>
         </button>
         <button class="menu-item" onclick="openFeature('Minta Uang')">
           <div class="menu-icon bright-yellow"><i data-lucide="message-square-more"></i></div>
@@ -316,6 +333,72 @@
       </nav>
     </section>
 
+    <!-- SCREEN 5B: VERIFIKASI IDENTITAS (KYC) -->
+    <section id="screen-kyc" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-dashboard')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Verifikasi Identitas (KYC)</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Verifikasi KYC</h2>
+        <p>Lengkapi data identitas untuk keamanan akun dan perlindungan dari penyalahgunaan.</p>
+      </div>
+
+      <div class="kyc-progress-card mb-16">
+        <div class="receipt-row">
+          <span>Status Akun Saat Ini</span>
+          <strong id="kyc-form-status-text" class="crimson-text">Belum Terverifikasi</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Limit Saldo Dompet</span>
+          <strong>Rp2.000.000 → Rp20.000.000</strong>
+        </div>
+      </div>
+
+      <form class="auth-form" onsubmit="submitKycVerification(event)">
+        <div class="form-group">
+          <label for="kyc-nik">NIK (Identitas Fiktif Simulasi)</label>
+          <input type="text" id="kyc-nik" value="3275014809040001" maxlength="16" required />
+        </div>
+
+        <div class="form-group">
+          <label for="kyc-fullname">Nama Sesuai e-KTP</label>
+          <input type="text" id="kyc-fullname" value="RAYISHA AZZAHRA" required />
+        </div>
+
+        <div class="form-group">
+          <label for="kyc-dob">Tempat, Tanggal Lahir</label>
+          <input type="text" id="kyc-dob" value="Jakarta, 14 Mei 2005" required />
+        </div>
+
+        <div class="kyc-upload-grid mb-16">
+          <div class="kyc-upload-box uploaded" id="kyc-box-ktp" onclick="toggleKycDoc('ktp')">
+            <i data-lucide="credit-card"></i>
+            <strong>Foto e-KTP</strong>
+            <span id="kyc-ktp-status">✓ e-KTP_Rayisha.jpg</span>
+          </div>
+          <div class="kyc-upload-box uploaded" id="kyc-box-selfie" onclick="toggleKycDoc('selfie')">
+            <i data-lucide="camera"></i>
+            <strong>Selfie Verifikasi</strong>
+            <span id="kyc-selfie-status">✓ Selfie_KYC.jpg</span>
+          </div>
+        </div>
+
+        <label class="consent-check-box" for="kyc-consent">
+          <input type="checkbox" id="kyc-consent" required />
+          <span>Saya telah membaca dan menyetujui <a href="#" onclick="event.preventDefault(); navigateTo('screen-terms')">Syarat &amp; Ketentuan</a> serta <a href="#" onclick="event.preventDefault(); navigateTo('screen-privacy')">Kebijakan Privasi</a> COIN terkait pemrosesan data KYC.</span>
+        </label>
+
+        <div class="bottom-actions mt-auto">
+          <button type="submit" class="btn btn-crimson" id="btn-submit-kyc">Kirim Verifikasi KYC</button>
+        </div>
+      </form>
+    </section>
+
     <!-- SCREEN 6: PINDAI QRIS (SIMULASI KOPI KENANGAN RP28.000) -->
     <section id="screen-qris" class="screen bg-plum">
       <div class="top-nav">
@@ -362,11 +445,61 @@
           </div>
           <strong class="qris-merchant-price">Rp28.000</strong>
         </div>
-        <button type="button" class="btn btn-yellow" onclick="processDemoQris()">Bayar ke Kopi Kenangan · Rp28.000</button>
+        <button type="button" class="btn btn-yellow" onclick="openQrisConfirm()">Lanjut ke Rincian Pembayaran</button>
       </div>
     </section>
 
-    <!-- SCREEN 7: STATUS TRANSAKSI (QRIS / TAGIHAN / PULSA BERHASIL) -->
+    <!-- SCREEN 6B: RINCIAN PEMBAYARAN QRIS (SEBELUM PIN) -->
+    <section id="screen-qris-confirm" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-qris')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Rincian Pembayaran</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="recipient-highlight-card">
+        <div class="recipient-avatar-box">
+          <i data-lucide="coffee"></i>
+        </div>
+        <div>
+          <h4>Kopi Kenangan</h4>
+          <span>QRIS · NMID ID1020039482110</span>
+        </div>
+      </div>
+
+      <div class="receipt-card mb-16">
+        <div class="receipt-row">
+          <span>Sumber dana</span>
+          <strong>Dompet COIN</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Nominal transaksi</span>
+          <strong>Rp28.000</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Biaya admin</span>
+          <strong>Rp0</strong>
+        </div>
+        <hr class="pink-hr" style="margin:4px 0;" />
+        <div class="receipt-row">
+          <strong>Total pembayaran</strong>
+          <strong class="crimson-text" style="font-size:17px;">Rp28.000</strong>
+        </div>
+      </div>
+
+      <div class="risk-disclosure-box mb-16">
+        <i data-lucide="alert-triangle"></i>
+        <span>Pastikan nama merchant dan nominal sudah sesuai. Transaksi yang berhasil diproses tidak selalu dapat dibatalkan.</span>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="processDemoQris()">Lanjut Masukkan PIN</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: STATUS TRANSAKSI (QRIS / TAGIHAN / PULSA / TARIK TUNAI BERHASIL) -->
     <section id="screen-qris-status" class="screen">
       <div class="top-nav">
         <button class="btn-back" onclick="navigateTo('screen-dashboard')">
@@ -386,6 +519,10 @@
 
       <div class="receipt-card">
         <div class="receipt-row">
+          <span>ID Transaksi</span>
+          <strong id="qris-status-txid">COIN001289</strong>
+        </div>
+        <div class="receipt-row">
           <span>Merchant / Tujuan</span>
           <strong id="qris-status-merchant">Kopi Kenangan</strong>
         </div>
@@ -394,12 +531,12 @@
           <strong id="qris-status-amount">Rp28.000</strong>
         </div>
         <div class="receipt-row">
-          <span>Dibayar dengan</span>
-          <strong>Saldo COIN</strong>
-        </div>
-        <div class="receipt-row">
           <span>Biaya admin</span>
           <strong id="qris-status-admin">Rp0</strong>
+        </div>
+        <div class="receipt-row">
+          <strong>Total dibayar</strong>
+          <strong class="crimson-text" id="qris-status-total">Rp28.000</strong>
         </div>
         <div class="receipt-row">
           <span>Tanggal</span>
@@ -704,7 +841,7 @@
       <div class="budget-list-card" id="budget-list-container">
         <div class="budget-item">
           <div class="budget-row-top">
-            <strong>Makanan & Minuman</strong>
+            <strong>Makanan &amp; Minuman</strong>
             <strong>85%</strong>
           </div>
           <div class="progress-track">
@@ -780,7 +917,7 @@
           <div class="cat-left">
             <div class="act-icon"><i data-lucide="utensils"></i></div>
             <div>
-              <h5>Makanan & Minuman</h5>
+              <h5>Makanan &amp; Minuman</h5>
               <span>34%</span>
             </div>
           </div>
@@ -813,7 +950,7 @@
           <div class="cat-left">
             <div class="act-icon"><i data-lucide="receipt"></i></div>
             <div>
-              <h5>Tagihan & Digital</h5>
+              <h5>Tagihan &amp; Digital</h5>
               <span>16%</span>
             </div>
           </div>
@@ -865,10 +1002,10 @@
         <div class="form-group">
           <label for="cat-kategori">Kategori</label>
           <select id="cat-kategori" class="custom-select">
-            <option value="Makanan & Minuman">Makanan & Minuman</option>
+            <option value="Makanan & Minuman">Makanan &amp; Minuman</option>
             <option value="Transportasi">Transportasi</option>
             <option value="Belanja">Belanja</option>
-            <option value="Tagihan & Digital">Tagihan & Digital</option>
+            <option value="Tagihan & Digital">Tagihan &amp; Digital</option>
             <option value="Gaji / Pemasukan">Gaji / Pemasukan</option>
           </select>
         </div>
@@ -908,7 +1045,7 @@
 
       <div class="greeting">
         <h2>Aktivitas</h2>
-        <p>Cek transaksi, pesanan, dan permintaan uang.</p>
+        <p>Ketuk transaksi untuk melihat detail atau laporkan kendala.</p>
       </div>
 
       <div class="activity-tabs">
@@ -951,6 +1088,97 @@
           <span>Akun</span>
         </button>
       </nav>
+    </section>
+
+    <!-- SCREEN 15B: DETAIL TRANSAKSI + LAPORKAN KENDALA -->
+    <section id="screen-tx-detail" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-aktivitas')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Detail Transaksi</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="status-hero" style="margin: 10px 0 20px;">
+        <div class="check-badge-sm">
+          <i data-lucide="check" stroke-width="3.5"></i>
+        </div>
+        <h2 id="txd-amount" style="font-size: 28px; color: var(--crimson);">Rp150.000</h2>
+        <p id="txd-status">Transaksi berhasil</p>
+      </div>
+
+      <div class="receipt-card mb-16">
+        <div class="receipt-row">
+          <span>ID Transaksi</span>
+          <strong id="txd-id">COIN001284</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Transaksi</span>
+          <strong id="txd-title">Transfer ke Tafta</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Keterangan</span>
+          <strong id="txd-sub">08:35 · Sesama COIN</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Biaya Admin</span>
+          <strong id="txd-admin">Rp0</strong>
+        </div>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="openReportIssueForm()">Laporkan Kendala</button>
+        <button type="button" class="btn btn-white-outline" onclick="navigateTo('screen-aktivitas')">Kembali ke Aktivitas</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 15C: FORM LAPORKAN KENDALA -->
+    <section id="screen-report-issue" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-tx-detail')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Laporkan Kendala</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Ajukan pengaduan</h2>
+        <p>Laporanmu akan dicatat dan dapat dipantau di menu Bantuan.</p>
+      </div>
+
+      <div class="receipt-card mb-16">
+        <div class="receipt-row">
+          <span>ID Transaksi</span>
+          <strong id="rep-txid">COIN001284</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Detail Transaksi</span>
+          <strong id="rep-txtitle">Transfer ke Tafta (Rp150.000)</strong>
+        </div>
+      </div>
+
+      <form class="auth-form" onsubmit="submitIssueReport(event)">
+        <div class="form-group">
+          <label for="rep-category">Jenis Kendala</label>
+          <select id="rep-category" class="custom-select">
+            <option value="Saldo terpotong, transaksi belum diterima">Saldo terpotong, transaksi belum diterima</option>
+            <option value="Nominal transaksi tidak sesuai">Nominal transaksi tidak sesuai</option>
+            <option value="Transaksi ganda / terduplikasi">Transaksi ganda / terduplikasi</option>
+            <option value="Kendala teknis lainnya">Kendala teknis lainnya</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="rep-desc">Kronologi Singkat</label>
+          <textarea id="rep-desc" class="custom-textarea" rows="3" placeholder="Jelaskan kendala transaksi yang kamu alami..." required>Saldo COIN sudah terpotong tetapi status di penerima belum masuk.</textarea>
+        </div>
+
+        <div class="bottom-actions mt-auto">
+          <button type="submit" class="btn btn-crimson">Kirim Pengaduan</button>
+        </div>
+      </form>
     </section>
 
     <!-- SCREEN 16: TRANSFER (PILIH PENERIMA) -->
@@ -1040,7 +1268,7 @@
         </div>
       </div>
 
-      <form class="auth-form" onsubmit="submitTransfer(event)">
+      <form class="auth-form" onsubmit="goToTransferReview(event)">
         <div class="form-group">
           <label for="tf2-nominal">Nominal transfer</label>
           <div class="inline-rp-input">
@@ -1055,9 +1283,63 @@
         </div>
 
         <div class="bottom-actions mt-auto">
-          <button type="submit" class="btn btn-crimson">Kirim</button>
+          <button type="submit" class="btn btn-crimson">Lihat Rincian Transfer</button>
         </div>
       </form>
+    </section>
+
+    <!-- SCREEN 17B: RINCIAN TRANSFER + RISIKO TRANSAKSI (SEBELUM PIN) -->
+    <section id="screen-transfer-review" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-transfer-amount')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Rincian Transfer</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="recipient-highlight-card">
+        <div class="recipient-avatar-box">
+          <i data-lucide="user"></i>
+        </div>
+        <div>
+          <h4 id="tfrev-name">Tafta Aurinnisa</h4>
+          <span id="tfrev-phone">+62 812 — 345</span>
+        </div>
+      </div>
+
+      <div class="receipt-card mb-16">
+        <div class="receipt-row">
+          <span>Metode transfer</span>
+          <strong id="tfrev-method">Sesama Pengguna COIN</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Nominal transfer</span>
+          <strong id="tfrev-nominal">Rp50.000</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Biaya admin</span>
+          <strong id="tfrev-admin">Rp0</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Catatan</span>
+          <strong id="tfrev-note">-</strong>
+        </div>
+        <hr class="pink-hr" style="margin:4px 0;" />
+        <div class="receipt-row">
+          <strong>Total dipotong</strong>
+          <strong class="crimson-text" style="font-size:17px;" id="tfrev-total">Rp50.000</strong>
+        </div>
+      </div>
+
+      <div class="risk-disclosure-box mb-16">
+        <i data-lucide="alert-triangle"></i>
+        <span>Pastikan nomor dan nama penerima sudah sesuai. Transaksi yang berhasil diproses tidak selalu dapat dibatalkan.</span>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="confirmTransferBeforePin()">Lanjut Masukkan PIN</button>
+      </div>
     </section>
 
     <!-- SCREEN 18: BERHASIL TRANSFER (BUKTI TRANSFER) -->
@@ -1088,7 +1370,7 @@
           <div class="receipt-row"><span>Nomor HP</span><strong id="tf-res-phone">+62 812 — 345</strong></div>
           <div class="receipt-row"><span>Sumber dana</span><strong>Saldo COIN</strong></div>
           <div class="receipt-row"><span>Nominal</span><strong id="tf-res-nom-sub">Rp50.000</strong></div>
-          <div class="receipt-row"><span>Biaya admin</span><strong>Rp0</strong></div>
+          <div class="receipt-row"><span>Biaya admin</span><strong id="tf-res-admin">Rp0</strong></div>
           <div class="receipt-row"><span>No. referensi</span><strong id="tf-res-ref">COIN2611200941</strong></div>
         </div>
 
@@ -1166,7 +1448,7 @@
       </div>
 
       <div class="auth-header">
-        <h2>Tagihan & langganan</h2>
+        <h2>Tagihan &amp; langganan</h2>
         <p>Bayar dan pantau tagihan rutin.</p>
       </div>
 
@@ -1249,7 +1531,7 @@
       </div>
     </section>
 
-    <!-- SCREEN 20B: RINCIAN TAGIHAN (SEBELUM PIN) -->
+    <!-- SCREEN 20B: RINCIAN TAGIHAN + RISIKO TRANSAKSI (SEBELUM PIN) -->
     <section id="screen-tagihan-detail" class="screen">
       <div class="top-nav">
         <button class="btn-back" onclick="navigateTo('screen-tagihan')">
@@ -1284,7 +1566,7 @@
           <strong>November 2026</strong>
         </div>
         <div class="receipt-row">
-          <span>Tagihan</span>
+          <span>Nominal tagihan</span>
           <strong id="bill-det-base">Rp128.500</strong>
         </div>
         <div class="receipt-row">
@@ -1298,8 +1580,13 @@
         </div>
       </div>
 
+      <div class="risk-disclosure-box mb-16">
+        <i data-lucide="alert-triangle"></i>
+        <span>Pastikan ID pelanggan dan nama tagihan sudah sesuai. Transaksi yang berhasil diproses tidak selalu dapat dibatalkan.</span>
+      </div>
+
       <div class="bottom-actions mt-auto">
-        <button type="button" class="btn btn-crimson" onclick="proceedPayBill()">Bayar Sekarang</button>
+        <button type="button" class="btn btn-crimson" onclick="proceedPayBill()">Lanjut Masukkan PIN</button>
       </div>
     </section>
 
@@ -1314,7 +1601,7 @@
       </div>
 
       <div class="auth-header">
-        <h2>Isi pulsa & data</h2>
+        <h2>Isi pulsa &amp; data</h2>
         <p>Pilih kebutuhan dan paket untuk nomor HP kamu.</p>
       </div>
 
@@ -1351,28 +1638,24 @@
       </div>
     </section>
 
-    <!-- SCREEN 21B: PULSA DAN DATA (LANGKAH 2: KONFIRMASI NOMOR & PRODUK SEBELUM PIN) -->
+    <!-- SCREEN 21B: PULSA DAN DATA (LANGKAH 2: RINCIAN + RISIKO SEBELUM PIN) -->
     <section id="screen-pulsa-confirm" class="screen">
       <div class="top-nav">
         <button class="btn-back" onclick="navigateTo('screen-pulsa')">
           <i data-lucide="chevron-left"></i>
         </button>
-        <span class="nav-title">Konfirmasi Produk</span>
+        <span class="nav-title">Rincian Pembelian</span>
         <span class="nav-spacer"></span>
       </div>
 
       <div class="auth-header">
-        <h2>Rincian pembelian</h2>
-        <p>Pastikan nomor HP dan produk digital sudah sesuai.</p>
+        <h2>Konfirmasi produk digital</h2>
+        <p>Periksa nomor tujuan dan rincian biaya sebelum lanjut ke PIN.</p>
       </div>
 
       <div class="form-group">
         <label for="pulsa-phone">Nomor HP Tujuan</label>
         <input type="tel" id="pulsa-phone" value="+62 812 3456 7899" />
-      </div>
-
-      <div class="info-banner-yellow mb-16">
-        Nomor terdeteksi sebagai Telkomsel
       </div>
 
       <div class="receipt-card mb-16">
@@ -1382,15 +1665,15 @@
         </div>
         <div class="receipt-row">
           <span>Produk dipilih</span>
-          <strong id="dig-conf-product">Pulsa Rp10.000</strong>
+          <strong id="dig-conf-product">Pulsa 10.000</strong>
         </div>
         <div class="receipt-row">
-          <span>Harga</span>
-          <strong id="dig-conf-price">Rp11.500</strong>
+          <span>Harga produk</span>
+          <strong id="dig-conf-base">Rp10.000</strong>
         </div>
         <div class="receipt-row">
           <span>Biaya admin</span>
-          <strong>Rp0</strong>
+          <strong id="dig-conf-admin">Rp1.500</strong>
         </div>
         <hr class="pink-hr" style="margin:4px 0;" />
         <div class="receipt-row">
@@ -1399,8 +1682,13 @@
         </div>
       </div>
 
+      <div class="risk-disclosure-box mb-16">
+        <i data-lucide="alert-triangle"></i>
+        <span>Pastikan nomor HP tujuan sudah sesuai. Transaksi pulsa atau paket data yang berhasil diproses tidak dapat dibatalkan.</span>
+      </div>
+
       <div class="bottom-actions mt-auto">
-        <button type="button" class="btn btn-crimson" onclick="payDigitalProduct()">Bayar Sekarang</button>
+        <button type="button" class="btn btn-crimson" onclick="payDigitalProduct()">Lanjut Masukkan PIN</button>
       </div>
     </section>
 
@@ -1462,13 +1750,13 @@
       </div>
     </section>
 
-    <!-- SCREEN 23: TARIK TUNAI 2 (NOMINAL) -->
+    <!-- SCREEN 23: TARIK TUNAI 2 (NOMINAL + RINCIAN BIAYA ADMIN + RISIKO SEBELUM PIN) -->
     <section id="screen-tarik-tunai-nominal" class="screen">
       <div class="top-nav">
         <button class="btn-back" onclick="navigateTo('screen-tarik-tunai')">
           <i data-lucide="chevron-left"></i>
         </button>
-        <span class="nav-title">Tarik Tunai</span>
+        <span class="nav-title">Rincian Tarik Tunai</span>
         <span class="nav-spacer"></span>
       </div>
 
@@ -1501,20 +1789,29 @@
         <button type="button" class="act-tab-pill" onclick="setWithdrawPreset(this, 200000)">Rp200.000</button>
       </div>
 
-      <div class="withdraw-summary-card">
+      <div class="withdraw-summary-card mb-16">
         <div class="receipt-row">
+          <span>Nominal tarik tunai</span>
+          <strong id="wd-base-amount">Rp50.000</strong>
+        </div>
+        <div class="receipt-row" style="margin-top:8px;">
           <span>Biaya admin</span>
           <strong>Rp2.000</strong>
         </div>
         <hr class="pink-hr" />
         <div class="receipt-row">
           <strong>Total yang dipotong</strong>
-          <strong class="crimson-text" style="font-size:20px;" id="wd-total-deduct">Rp52.000</strong>
+          <strong class="crimson-text" style="font-size:18px;" id="wd-total-deduct">Rp52.000</strong>
         </div>
       </div>
 
+      <div class="risk-disclosure-box mb-16">
+        <i data-lucide="alert-triangle"></i>
+        <span>Pastikan kanal tarik tunai dan nominal sudah sesuai sebelum melanjutkan ke PIN keamanan.</span>
+      </div>
+
       <div class="bottom-actions mt-auto">
-        <button type="button" class="btn btn-crimson" onclick="confirmWithdraw()">Konfirmasi</button>
+        <button type="button" class="btn btn-crimson" onclick="confirmWithdraw()">Lanjut Masukkan PIN</button>
       </div>
     </section>
 
@@ -1534,7 +1831,7 @@
         <input type="text" placeholder="Cari fitur COIN" />
       </div>
 
-      <h4 class="sub-section-title">Dompet & Pembayaran</h4>
+      <h4 class="sub-section-title">Dompet &amp; Pembayaran</h4>
       <div class="quick-grid">
         <button class="menu-item" onclick="openFeature('Isi Saldo')"><div class="menu-icon soft-pink"><i data-lucide="plus-circle"></i></div><span>Top Up</span></button>
         <button class="menu-item" onclick="openFeature('Transfer')"><div class="menu-icon bright-yellow"><i data-lucide="send"></i></div><span>Transfer</span></button>
@@ -1549,7 +1846,7 @@
       <h4 class="sub-section-title">Kebutuhan Harian</h4>
       <div class="quick-grid">
         <button class="menu-item" onclick="openFeature('Tagihan')"><div class="menu-icon soft-pink"><i data-lucide="receipt"></i></div><span>Tagihan</span></button>
-        <button class="menu-item" onclick="openFeature('Pulsa & Data')"><div class="menu-icon bright-yellow"><i data-lucide="smartphone"></i></div><span>Pulsa & Data</span></button>
+        <button class="menu-item" onclick="openFeature('Pulsa & Data')"><div class="menu-icon bright-yellow"><i data-lucide="smartphone"></i></div><span>Pulsa &amp; Data</span></button>
         <button class="menu-item" onclick="openFeature('QRIS')"><div class="menu-icon soft-pink"><i data-lucide="car"></i></div><span>Transportasi</span></button>
         <button class="menu-item" onclick="openFeature('QRIS')"><div class="menu-icon bright-yellow"><i data-lucide="utensils"></i></div><span>Makanan</span></button>
         <button class="menu-item" onclick="openFeature('QRIS')"><div class="menu-icon bright-yellow"><i data-lucide="shopping-cart"></i></div><span>Belanja</span></button>
@@ -1558,7 +1855,7 @@
         <button class="menu-item" onclick="openFeature('Transfer')"><div class="menu-icon soft-pink"><i data-lucide="heart"></i></div><span>Donasi</span></button>
       </div>
 
-      <h4 class="sub-section-title">Keuangan & Reward</h4>
+      <h4 class="sub-section-title">Keuangan &amp; Reward</h4>
       <div class="quick-grid">
         <button class="menu-item" onclick="openFeature('Finance Insight')"><div class="menu-icon soft-pink"><i data-lucide="bar-chart-2"></i></div><span>Insight</span></button>
         <button class="menu-item" onclick="navigateTo('screen-budget')"><div class="menu-icon bright-yellow"><i data-lucide="piggy-bank"></i></div><span>Kantong</span></button>
@@ -1567,7 +1864,7 @@
       </div>
     </section>
 
-    <!-- SCREEN 25: PROFIL -->
+    <!-- SCREEN 25: PROFIL (AKUN) + STATUS VERIFIKASI AKUN KAMU -->
     <section id="screen-profil" class="screen dashboard-screen">
       <div class="header-with-menu" style="margin-bottom: 18px;">
         <header class="brand-header">
@@ -1592,14 +1889,26 @@
         <i data-lucide="chevron-right"></i>
       </div>
 
+      <!-- KARTU VERIFIKASI AKUN KAMU DI PROFIL -->
+      <div class="kyc-status-strip" id="prof-kyc-banner" onclick="openKycFlow()">
+        <div class="kyc-strip-left">
+          <div class="kyc-strip-icon" id="prof-kyc-icon"><i data-lucide="shield-alert"></i></div>
+          <div>
+            <h5 id="prof-kyc-title">Verifikasi akun kamu</h5>
+            <span id="prof-kyc-sub">Lengkapi data KTP &amp; selfie untuk keamanan akun</span>
+          </div>
+        </div>
+        <span class="kyc-pill-badge" id="prof-kyc-badge">Belum Verifikasi</span>
+      </div>
+
       <div class="profile-menu-group">
         <div class="profile-row" onclick="alert('Pengaturan keamanan & PIN COIN')">
           <div class="profile-row-left"><i data-lucide="settings"></i><span>Pengaturan</span></div>
           <i data-lucide="chevron-right"></i>
         </div>
         <hr class="pink-hr-light" />
-        <div class="profile-row" onclick="alert('Pusat Bantuan & FAQ COIN')">
-          <div class="profile-row-left"><i data-lucide="help-circle"></i><span>Bantuan & FAQ</span></div>
+        <div class="profile-row" onclick="openHelpCenter()">
+          <div class="profile-row-left"><i data-lucide="help-circle"></i><span>Bantuan &amp; Status Pengaduan</span></div>
           <i data-lucide="chevron-right"></i>
         </div>
       </div>
@@ -1607,25 +1916,25 @@
       <h4 class="sub-section-title">Lainnya</h4>
 
       <div class="profile-menu-group mb-16">
-        <div class="profile-row" onclick="alert('Syarat & Ketentuan Layanan COIN')">
-          <div class="profile-row-left"><i data-lucide="file-text"></i><span>Syarat & Ketentuan</span></div>
+        <div class="profile-row" onclick="navigateTo('screen-terms')">
+          <div class="profile-row-left"><i data-lucide="file-text"></i><span>Syarat &amp; Ketentuan</span></div>
           <i data-lucide="chevron-right"></i>
         </div>
         <hr class="pink-hr-light" />
-        <div class="profile-row" onclick="alert('Kebijakan Privasi & Perlindungan Data Supabase RLS')">
+        <div class="profile-row" onclick="navigateTo('screen-privacy')">
           <div class="profile-row-left"><i data-lucide="shield"></i><span>Kebijakan Privasi</span></div>
           <i data-lucide="chevron-right"></i>
         </div>
       </div>
 
-      <div class="profile-hero-card" style="padding: 14px 16px;" onclick="alert('Menghubungkan ke Live Chat Customer Service COIN...')">
+      <div class="profile-hero-card" style="padding: 14px 16px;" onclick="openHelpCenter()">
         <div class="profile-left">
           <div class="profile-avatar-circle" style="width:44px; height:44px;">
             <i data-lucide="headset"></i>
           </div>
           <div>
             <h4>Butuh Bantuan?</h4>
-            <span>Tim kami siap membantu kamu</span>
+            <span>Cek progres laporan atau pusat bantuan</span>
           </div>
         </div>
         <i data-lucide="chevron-right"></i>
@@ -1659,6 +1968,93 @@
       </nav>
     </section>
 
+    <!-- SCREEN 25B: BANTUAN & STATUS PENGADUAN -->
+    <section id="screen-bantuan" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="navigateTo('screen-profil')">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Bantuan &amp; Pengaduan</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Status Pengaduan</h2>
+        <p>Pantau progres laporan kendala transaksi kamu.</p>
+      </div>
+
+      <div id="complaint-list-container" class="mb-16"></div>
+
+      <h4 class="sub-section-title">Pertanyaan Umum (FAQ)</h4>
+      <div class="profile-menu-group mb-16">
+        <div class="profile-row" onclick="alert('Untuk melaporkan kendala, buka tab Aktivitas > pilih transaksi > ketuk Laporkan Kendala.')">
+          <div class="profile-row-left"><i data-lucide="message-circle-question"></i><span>Cara melaporkan kendala transaksi</span></div>
+          <i data-lucide="chevron-right"></i>
+        </div>
+        <hr class="pink-hr-light" />
+        <div class="profile-row" onclick="alert('Verifikasi KYC memakan waktu maksimal 1x24 jam pada sistem produksi.')">
+          <div class="profile-row-left"><i data-lucide="shield-check"></i><span>Ketentuan verifikasi identitas (KYC)</span></div>
+          <i data-lucide="chevron-right"></i>
+        </div>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="navigateTo('screen-aktivitas')">Pilih Transaksi untuk Dilaporkan</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 25C: SYARAT & KETENTUAN -->
+    <section id="screen-terms" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="historyBackLegal()">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Syarat &amp; Ketentuan</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Syarat &amp; Ketentuan COIN</h2>
+        <p>Berlaku efektif untuk seluruh layanan dompet digital COIN.</p>
+      </div>
+
+      <div class="receipt-card mb-16" style="line-height:1.55; font-size:13px;">
+        <p><strong>1. Kepemilikan &amp; Verifikasi Akun (KYC)</strong><br>Pengguna wajib memberikan informasi identitas yang sah saat melakukan proses verifikasi KYC untuk keamanan transaksi dan kepatuhan regulasi.</p>
+        <p><strong>2. Keamanan PIN &amp; Otorisasi</strong><br>Setiap transaksi keluar memerlukan otorisasi PIN 6 digit. COIN berhak menahan transaksi sementara apabila terdeteksi aktivitas tidak biasa.</p>
+        <p><strong>3. Finalitas Transaksi &amp; Pengaduan</strong><br>Transaksi yang telah berhasil diproses tidak selalu dapat dibatalkan. Kendala transaksi dapat diajukan melalui fitur Laporkan Kendala pada detail aktivitas.</p>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="historyBackLegal()">Mengerti</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 25D: KEBIJAKAN PRIVASI -->
+    <section id="screen-privacy" class="screen">
+      <div class="top-nav">
+        <button class="btn-back" onclick="historyBackLegal()">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="nav-title">Kebijakan Privasi</span>
+        <span class="nav-spacer"></span>
+      </div>
+
+      <div class="auth-header">
+        <h2>Kebijakan Privasi COIN</h2>
+        <p>Perlindungan data pribadi &amp; transparansi pemrosesan data.</p>
+      </div>
+
+      <div class="receipt-card mb-16" style="line-height:1.55; font-size:13px;">
+        <p><strong>1. Data yang Dikumpulkan</strong><br>COIN mengumpulkan nama, nomor HP, data KYC (NIK, foto KTP, selfie), serta riwayat transaksi berdasarkan persetujuan eksplisit pengguna.</p>
+        <p><strong>2. Tujuan Penggunaan Data</strong><br>Data digunakan semata-mata untuk verifikasi identitas, pemrosesan pembayaran, deteksi anomali/fraud, dan analitik keuangan pribadi pengguna.</p>
+        <p><strong>3. Keamanan Penyimpanan</strong><br>Akses data dilindungi autentikasi berlapis dan isolasi hak akses berbasis pengguna (Row-Level Security).</p>
+      </div>
+
+      <div class="bottom-actions mt-auto">
+        <button type="button" class="btn btn-crimson" onclick="historyBackLegal()">Mengerti</button>
+      </div>
+    </section>
+
     <!-- SCREEN 26: PROMO & REWARD -->
     <section id="screen-promo" class="screen">
       <div class="top-nav">
@@ -1670,7 +2066,7 @@
       </div>
 
       <div class="auth-header">
-        <h2>Promo & reward</h2>
+        <h2>Promo &amp; reward</h2>
         <p>Cek penawaran dan poin COIN kamu.</p>
       </div>
 
@@ -1709,6 +2105,21 @@
         <i data-lucide="chevron-right"></i>
       </div>
     </section>
+
+    <!-- MODAL OVERLAY: PERINGATAN TRANSAKSI MENCURIGAKAN (FRAUD / ANOMALY ALERT) -->
+    <div id="anomaly-modal" class="modal-backdrop">
+      <div class="anomaly-sheet">
+        <div class="anomaly-icon-circle">
+          <i data-lucide="shield-alert"></i>
+        </div>
+        <h3>Aktivitas tidak biasa terdeteksi</h3>
+        <p id="anomaly-desc">Nominal transfer ini lebih besar dari kebiasaan transaksi harianmu. Pastikan transaksi ini benar-benar kamu lakukan sebelum melanjutkan.</p>
+        <div class="anomaly-actions">
+          <button type="button" class="btn btn-crimson" onclick="approveAnomalyTransaction()">Ya, ini transaksi saya</button>
+          <button type="button" class="btn btn-white-outline" onclick="cancelAnomalyTransaction()">Batalkan transaksi</button>
+        </div>
+      </div>
+    </div>
 
   </div>
 
